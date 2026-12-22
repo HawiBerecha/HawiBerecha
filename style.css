@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fbfcfd;
+  --text: #17212b;
+  --muted: #56636f;
+  --line: #d9e0e6;
+  --accent: #1f5fbf;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121920;
+    --text: #e7edf2;
+    --muted: #a3b0bc;
+    --line: #2b3743;
+    --accent: #8ab8ff;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.65 "IBM Plex Sans", system-ui, sans-serif;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); }
+
+header, nav, .actions { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+header { justify-content: space-between; padding: 1.5rem 0; }
+header a { color: var(--text); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.name { font-weight: 600; }
+
+.hero { padding: 5rem 0; }
+h1 { font-size: clamp(2.2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; max-width: 14em; }
+.hero p { margin-top: 1.25rem; color: var(--muted); max-width: 34rem; }
+.hero .actions { margin-top: 2rem; }
+.button { background: var(--accent); color: var(--bg); padding: 0.6rem 1.1rem; border-radius: 4px; text-decoration: none; }
+
+section {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1.5rem;
+  padding: 3rem 0;
+  border-top: 1px solid var(--line);
+}
+h2 { font-size: 1rem; font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 500; }
+article + article { margin-top: 2.25rem; }
+.tools { color: var(--muted); font-size: 0.9rem; }
+ul { padding-left: 1.1rem; }
+dl { display: grid; grid-template-columns: 8rem 1fr; gap: 0.75rem 1rem; }
+dt { font-weight: 500; }
+dd { color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 40rem) {
+  .hero { padding: 3rem 0; }
+  section { grid-template-columns: 1fr; }
+  dl { grid-template-columns: 1fr; gap: 0; }
+  dd { margin-bottom: 0.75rem; }
+}
